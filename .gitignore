@@ -1,0 +1,34 @@
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Environment variables
+.env
+.env.*
+
+# ChromaDB
+chroma_db/
+chroma_db_v2/
+
+# Generated embeddings
+*.pkl
+
+# Raw audio and video datasets
+datasets_audios/
+datasets_videos/
+
+# Generated transcripts and JSON data
+Transcripts/
+jsons/
+updated_jsons/
+
+# Logs
+*.log
+logs/
+
+# IDE
+.vscode/
+.idea/
