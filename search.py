@@ -43,14 +43,39 @@ def search_chunks(query):
 
     results = collection.query(
         query_embeddings=[query_embedding],
-        n_results=5
+        n_results=10
     )
 
+    #debug
+    print("\n--- RETRIEVED CHUNKS ---")
+
+    for i, doc in enumerate(results["documents"][0]):
+
+        distance = results["distances"][0][i]
+
+        print(f"\nResult {i+1}:")
+        print(f"Distance: {distance}")
+        print(doc)
+
     documents = results["documents"][0]
+    metadatas = results["metadatas"][0]
+
     # Combine retrieved chunks into one context
     context = "\n\n".join(documents)
 
-    return context
+    sources = []
+
+    for metadata in metadatas:
+        source = {
+            "title": metadata["title"],
+            "number": metadata["number"],
+            "start": metadata["start"],
+            "end": metadata["end"]
+        }
+
+        sources.append(source)
+
+    return context, sources
 
 
 # Main RAG pipeline
@@ -58,7 +83,7 @@ if __name__ == "__main__":
 
     user_query = input("Ask a question: ")
 
-    context = search_chunks(user_query)
+    context, sources = search_chunks(user_query)
 
     print("\nGenerating answer...\n")
 
@@ -66,3 +91,12 @@ if __name__ == "__main__":
 
     print("Final Answer:\n")
     print(answer)
+
+    print("\nSources:\n")
+
+    for source in sources:
+
+        print(f"Lecture: {source['title']}")
+        print(f"Lecture Number: {source['number']}")
+        print(f"Timestamp: {source['start']:.2f}s - {source['end']:.2f}s")
+        print("-" * 40)
